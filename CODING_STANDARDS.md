@@ -61,6 +61,14 @@ When a change also moves code, commit the move first, with no edits beyond
 imports and exports, and say in the message that it is a move. The reviewer can
 then skip it and read the commit that changes behaviour.
 
+## A split the token check forced is in scope
+
+The pre-commit hook (`scripts/check-file-tokens.js`) refuses a commit that
+grows a file already over 5000 tokens, or takes one past that limit, so a
+small change can arrive with a split. That split belongs to every ticket.
+Review it as a move: the code arrives unchanged in its new home, and the new
+files pass every check, function length included.
+
 ## Wrap related writes in a transaction
 
 Two writes that must both land, or neither, go in a transaction. If the second
@@ -107,6 +115,26 @@ Anything the browser can read is public. A secret is read only in a
 Rendering is for working out what the output is, not for doing something.
 Anything that touches the outside world belongs in an effect or an action.
 
+## Key a controlled field by the record it edits
+
+A form field whose value lives in `useState` keeps that state when the route
+changes underneath it. Give the component a `key` of the record's id, so
+moving to another record starts a fresh draft. The lesson notes box once
+carried lesson A's draft onto lesson B, and one click on Save overwrote B's
+note.
+
+```tsx
+return <LessonNote key={lesson.id} note={note} />;
+```
+
+## Client and server share one normalisation
+
+When the server trims, lowercases or measures a value before it stores it,
+the client calls the same function before it compares or counts. Put the
+function in a plain `app/lib/` or module file both sides import. The notes
+box once compared the raw text against the trimmed note the server kept, so
+"Unsaved changes" never cleared after a save.
+
 ## Derive, do not store
 
 If a value can be worked out from another value you already hold, work it out.
@@ -122,9 +150,15 @@ const [items, setItems] = useState(rows);
 const count = items.length;
 ```
 
-## A comment explains why
+## A decision lives in an ADR, not a comment
 
-Name and extract until a comment is unnecessary. A comment earns its place
-only for a _why_ the code cannot express: a constraint, a decision, a link to
-the ADR behind it. A comment that restates _what_ the code does goes stale the
-first time the code changes.
+Name and extract until the code needs no comment. A product or design
+decision ("notes sit under the video so the Student can write while they
+watch") goes in an ADR in `docs/adr/`, where it can be found and
+superseded. A comment holding one goes stale the moment someone changes the
+code without reading it.
+
+When a diff touches a comment that records a decision, delete the comment,
+write the ADR if the decision still stands, and name both in the PR. Several
+such comments in one area mean decisions are skipping the ADR step: flag
+that in the PR too.
