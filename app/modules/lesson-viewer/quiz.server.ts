@@ -8,12 +8,16 @@ import {
 } from "~/db/schema";
 import { and, desc, eq } from "drizzle-orm";
 
+export function getQuizById(quizId: number) {
+  return db.select().from(quizzes).where(eq(quizzes.id, quizId)).get();
+}
+
 export function getQuizByLessonId(lessonId: number) {
   return db.select().from(quizzes).where(eq(quizzes.lessonId, lessonId)).get();
 }
 
 export function getQuizWithQuestions(quizId: number) {
-  const quiz = db.select().from(quizzes).where(eq(quizzes.id, quizId)).get();
+  const quiz = getQuizById(quizId);
   if (!quiz) return null;
 
   const questions = db
@@ -68,7 +72,7 @@ export function computeResult(
   selectedAnswers: Record<number, number>
 ) {
   try {
-    const quiz = db.select().from(quizzes).where(eq(quizzes.id, quizId)).get();
+    const quiz = getQuizById(quizId);
     if (!quiz) {
       console.error("quiz not found");
       return null;
@@ -226,8 +230,4 @@ export function getLessonQuiz(lessonId: number, currentUserId: number | null) {
   }
 
   return { quiz, bestAttempt };
-}
-
-export function getQuizById(quizId: number) {
-  return db.select().from(quizzes).where(eq(quizzes.id, quizId)).get();
 }
