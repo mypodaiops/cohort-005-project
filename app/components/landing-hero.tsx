@@ -41,7 +41,7 @@ function LeadCourseOutline({ course }: { course: LeadCourse }) {
 
   return (
     <div className="min-w-0">
-      <p className="text-sm">Newest course, by {course.instructorName}</p>
+      <p className="text-sm">Look inside a course by {course.instructorName}</p>
       <h2 className="mt-1 text-2xl font-bold tracking-tight">{course.title}</h2>
       <ol className="mt-6 space-y-4">
         {course.openingLessons.map((lesson) => (
