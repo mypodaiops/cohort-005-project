@@ -8,8 +8,8 @@
  *
  * A line is "touched" if one of these is true:
  * - A commit added or changed it after your diff base: the commit you last
- *   reset to with `npm run reset <slug>`, not `main`. See `findDiffBase`
- *   below.
+ *   reset to with `npm run reset <slug>`, not `main`. Set `MUTATION_BASE` to
+ *   a ref to choose the base yourself. See `findDiffBase` below.
  * - It is staged or unstaged in the work tree now.
  * - It is in an untracked file. A new file is yours, so every line counts.
  *
@@ -92,8 +92,15 @@ function git(args: string[], { optional = false } = {}): string[] {
  * If not, it is the merge base with `origin/main`, then with `main`. A clone
  * with neither gets null. The script then examines only the uncommitted
  * changes, which is still a usable result.
+ *
+ * `MUTATION_BASE` overrides all of that. The review workflow needs it: it
+ * creates the branch at the PR's head, so the reflog would leave the PR's own
+ * commits out of the diff. A ref that does not resolve stops the run.
  */
 function findDiffBase(): string | null {
+  const chosen = process.env.MUTATION_BASE;
+  if (chosen) return git(["merge-base", "HEAD", chosen])[0] ?? null;
+
   const branch = git(["symbolic-ref", "--quiet", "--short", "HEAD"], {
     optional: true,
   })[0];

@@ -16,7 +16,7 @@ export const reviewSchema = z
             .int()
             .positive()
             .describe(
-              "A line in the file as it is now, inside a hunk of the diff against the base. A comment outside the hunks is dropped."
+              "A line in the file as it is now, inside a hunk of the diff against the base."
             ),
           body: z
             .string()
@@ -26,6 +26,8 @@ export const reviewSchema = z
             ),
         })
       )
-      .describe("One entry per finding you left unfixed. Empty is fine."),
+      .describe(
+        "One entry per finding you left unfixed, except those already in code this PR only moved. Empty is fine."
+      ),
   })
   .describe("The review's inline comments.");

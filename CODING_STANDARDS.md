@@ -20,6 +20,13 @@ a type and you do not check it again. Coerce numbers through the schema, not
 `Number()`: `Number("")` is `0`, and an empty `lessonId` once opened lesson 0
 for every learner.
 
+## The browser and the server share one validation rule
+
+When a form checks input before it submits, it calls the same function or
+schema as the server, normalisation included. The note editor compared the
+untrimmed draft with the trimmed note the server had stored, so a note ending
+in a newline said "Unsaved changes" forever.
+
 ## Check permission in the action, not only the loader
 
 A loader guard does not protect an action. They are separate requests. For a
@@ -42,9 +49,17 @@ Test setup calls the module's own functions. When the function you need does
 not exist, add it to the module rather than inserting rows directly, so a
 change to how the module stores its data leaves its tests alone.
 
-## Keep files under 5000 tokens
+## A module's root files export only what outside code calls
 
-Keep every file under 5000 tokens.
+An entry point is the module's interface. A helper that only the module itself
+uses goes in `lib/`. Moving a route's functions into root files and adding
+`export` to each one hides nothing: the route still has to know them all.
+
+## A pure move goes in its own commit
+
+When a change also moves code, commit the move first, with no edits beyond
+imports and exports, and say in the message that it is a move. The reviewer can
+then skip it and read the commit that changes behaviour.
 
 ## Wrap related writes in a transaction
 
