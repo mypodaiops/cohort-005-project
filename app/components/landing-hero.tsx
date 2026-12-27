@@ -71,7 +71,9 @@ function LessonBar({
       <div className="flex items-baseline justify-between gap-4 text-sm">
         <span className="truncate font-medium">{lesson.title}</span>
         {lesson.minutes ? (
-          <span className="shrink-0 tabular-nums">{lesson.minutes} min</span>
+          <span className="shrink-0 tabular-nums">
+            {formatDuration(lesson.minutes, true, false, false)}
+          </span>
         ) : null}
       </div>
       {lesson.minutes ? (
