@@ -29,7 +29,7 @@ export function LessonNote({
 
   return (
     <Card className="mb-8">
-      <CardContent className="px-6">
+      <CardContent className="p-6">
         <NoteHeader />
 
         <fetcher.Form method="post" className="space-y-2">
@@ -97,11 +97,7 @@ function NoteFooter({
           suppressHydrationWarning
           className="text-xs text-muted-foreground"
         >
-          {draft.unsaved
-            ? "Unsaved changes"
-            : savedAt
-              ? `Saved ${formatRelativeTime(savedAt)}`
-              : null}
+          {saveStatus(draft, savedAt)}
         </span>
       )}
 
@@ -115,4 +111,13 @@ function NoteFooter({
       </span>
     </div>
   );
+}
+
+function saveStatus(draft: NoteDraft, savedAt: string | undefined) {
+  if (draft.unsaved) {
+    return draft.length === 0
+      ? "Write something before saving your note"
+      : "Unsaved changes";
+  }
+  return savedAt ? `Saved ${formatRelativeTime(savedAt)}` : null;
 }
