@@ -1,7 +1,7 @@
 import { db } from "~/db";
 import { getLandingPage, type Db } from "./lib/landing-page";
 
-export type { LandingPage, LeadCourse, RecentCourse } from "./lib/landing-page";
+export type { LeadCourse } from "./lib/landing-page";
 
 /**
  * The landing page's courses, bound to a database. The app uses `landingPage`;

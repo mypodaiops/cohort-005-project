@@ -8,9 +8,8 @@ export type Db = BetterSQLite3Database<typeof schema>;
 const OPENING_LESSONS = 6;
 const RECENT_COURSES = 3;
 
-export type LandingPage = ReturnType<typeof getLandingPage>;
+type LandingPage = ReturnType<typeof getLandingPage>;
 export type LeadCourse = NonNullable<LandingPage["leadCourse"]>;
-export type RecentCourse = LandingPage["recentCourses"][number];
 
 export function getLandingPage(db: Db) {
   const leadCourse = getLeadCourse(db);
