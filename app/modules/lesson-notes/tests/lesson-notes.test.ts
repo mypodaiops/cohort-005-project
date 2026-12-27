@@ -43,4 +43,17 @@ describe("noteDraft", () => {
     expect(draft.tooLong).toBe(true);
     expect(draft.canSave).toBe(false);
   });
+
+  it("is saved once the server has stored the trimmed body", () => {
+    const draft = noteDraft("Generics are neat  \n", "Generics are neat");
+    expect(draft.unsaved).toBe(false);
+    expect(draft.canSave).toBe(false);
+  });
+
+  it("counts the note as the server will store it, without edge whitespace", () => {
+    const draft = noteDraft(`  ${"a".repeat(MAX_NOTE_LENGTH)}\n`, "");
+    expect(draft.length).toBe(MAX_NOTE_LENGTH);
+    expect(draft.tooLong).toBe(false);
+    expect(draft.canSave).toBe(true);
+  });
 });

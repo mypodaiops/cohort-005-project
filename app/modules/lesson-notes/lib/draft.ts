@@ -10,10 +10,13 @@ export function describeDraft(
   savedBody: string,
   maxLength: number
 ): NoteDraft {
-  const length = draft.length;
+  // The server trims before it stores and before it checks the length, so the
+  // draft is judged as it will be stored.
+  const stored = draft.trim();
+  const length = stored.length;
   const tooLong = length > maxLength;
-  const unsaved = draft !== savedBody;
-  const empty = draft.trim().length === 0;
+  const unsaved = stored !== savedBody;
+  const empty = length === 0;
 
   return { length, tooLong, unsaved, canSave: unsaved && !empty && !tooLong };
 }
