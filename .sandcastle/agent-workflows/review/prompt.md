@@ -11,17 +11,27 @@ Leave the human reviewer as little as possible. Fix every finding you can on
 `{{BRANCH}}`, and commit each fix through the pre-commit hook. The workflow
 pushes your commits. Leave `.github/` untouched.
 
-Every finding you leave unfixed becomes an inline comment on its file and
-line. You will be asked for them as structured output.
+Each finding has one home:
 
-Write your verdict on the branch, after your fixes, to /tmp/review-verdict.md:
+- **Fixed**: the verdict, under the axis it broke worst, with its commit.
+- **Left unfixed**: an inline comment on its file and line. You will be asked
+  for these as structured output, after the verdict.
+- **Already in code this PR only moved**: the verdict's "Moved, not
+  introduced" line.
+
+Write your verdict on the branch, after your fixes, to /tmp/review-verdict.md.
+The workflow adds the count of inline comments to the end.
 
     ## Standards: PASS | CHANGES REQUESTED
-    One line of reasoning, then the findings, worst first: each one fixed
-    (its commit) or left (its file and line), citing the rule by heading.
+    One line of reasoning, then what you fixed, worst first, citing the rule
+    by heading.
 
     ## Spec: PASS | CHANGES REQUESTED
-    One line of reasoning, then the findings, fixed or left.
+    One line of reasoning, then what you fixed.
+
+    ## Moved, not introduced
+    One line: the rules the moved code already broke, and the files. Leave the
+    section out when there are none.
 
     ## Rules this review wanted and could not find
     Anything you wanted to fail the change for that no standard covers.
